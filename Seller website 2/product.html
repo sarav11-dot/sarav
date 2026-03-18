@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | SARAV'S</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="glow-bg"></div>
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">SARAV'S.</a>
+            <nav>
+                <a href="index.html#features">Features</a>
+                <a href="index.html#products">Products</a>
+                <a href="index.html#testimonials">Reviews</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="product-detail-section" style="padding: 140px 0 80px; min-height: 80vh;">
+            <div class="container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                
+                <!-- Product Image Area -->
+                <div class="detail-img-box" style="background: var(--surface); border: 1px solid var(--surface-border); border-radius: 20px; padding: 2rem; backdrop-filter: blur(10px);">
+                    <img id="detailImage" src="" alt="Product Image" style="width: 100%; height: auto; border-radius: 12px; object-fit: cover; aspect-ratio: 1/1;">
+                </div>
+
+                <!-- Product Info Area -->
+                <div class="detail-info">
+                    <span id="detailCategory" class="badge">Category</span>
+                    <h1 id="detailTitle" style="font-size: 3rem; margin-bottom: 1rem; font-weight: 800;">Product Title</h1>
+                    <p id="detailDesc" style="color: var(--text-secondary); font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">Product description goes here. This product is made of high quality materials and crafted with care.</p>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <h2 id="detailPrice" style="font-size: 2.5rem; color: var(--accent-2); font-weight: 800;">₹0</h2>
+                        <span id="detailOriginalPrice" style="text-decoration: line-through; color: var(--text-secondary); font-size: 1.2rem;"></span>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn add-to-cart-btn" style="flex: 1; padding: 1rem; font-size: 1.1rem;" onclick="addToCart(this)">Add to Cart</button>
+                        <a href="checkout.html" class="btn primary-btn pulse-glow" style="flex: 1; text-align: center; padding: 1rem; font-size: 1.1rem;">Buy It Now</a>
+                    </div>
+                    
+                    <div style="margin-top: 3rem; border-top: 1px solid var(--surface-border); padding-top: 2rem;">
+                        <h4 style="margin-bottom: 1rem;">Why choose SARAV'S?</h4>
+                        <ul style="list-style-type: none; color: var(--text-secondary);">
+                            <li style="margin-bottom: 0.5rem;">✓ Premium Quality Materials</li>
+                            <li style="margin-bottom: 0.5rem;">✓ 100% Secure Checkout</li>
+                            <li style="margin-bottom: 0.5rem;">✓ 30-Day Money Back Guarantee</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <h2 class="logo">SARAV'S.</h2>
+                <p>Creating beautiful & elegant looks in the modern world.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Aura Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Logic to load specifically selected product based on URL parameter
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+            
+            if (productId && window.catalogData) {
+                const product = window.catalogData.find(p => p.id === productId);
+                
+                if (product) {
+                    document.getElementById('detailImage').src = product.image;
+                    document.getElementById('detailImage').alt = product.title;
+                    document.getElementById('detailTitle').innerText = product.title;
+                    document.getElementById('detailDesc').innerText = product.description;
+                    document.getElementById('detailPrice').innerText = '₹' + product.price;
+                    document.getElementById('detailCategory').innerText = product.category.toUpperCase();
+                    
+                    if (product.originalPrice) {
+                        document.getElementById('detailOriginalPrice').innerText = '₹' + product.originalPrice;
+                    }
+
+                    // Update page title
+                    document.title = `${product.title} | SARAV'S`;
+                } else {
+                    document.querySelector('.product-detail-section .container').innerHTML = '<h2>Product not found.</h2><a href="index.html" class="btn secondary-btn" style="margin-top: 1rem;">Back to Shop</a>';
+                }
+            } else {
+                // If no ID is provided, redirect to home or show an error
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+
+</html>

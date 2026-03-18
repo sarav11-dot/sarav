@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARAV'S |</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="glow-bg"></div>
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">SARAV'S.</a>
+            <nav>
+                <a href="#features">Features</a>
+                <a href="#products">Products</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-container">
+                <h1 class="hero-title">Elevate Your Lifestyle with <span class="gradient-text">Premium jewellery</span>
+                </h1>
+                <p class="hero-subtitle">Discover our hand-picked collection of high-quality products designed to bring
+                    elegance, durability, and functionality to your everyday life.</p>
+                <div class="hero-actions">
+                    <a href="#products" class="btn primary-btn pulse-glow">Shop Collection</a>
+                    <a href="#features" class="btn secondary-btn">Learn More</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="products-section">
+            <div class="container">
+                <h2 class="section-title">Explore Our <span class="gradient-text">Catalog</span></h2>
+                
+                <div class="shop-controls">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search products..." class="form-input">
+                    </div>
+                    <div class="category-filters">
+                        <button class="filter-btn active" data-category="all">All</button>
+                        <button class="filter-btn" data-category="necklaces">Necklaces</button>
+                        <button class="filter-btn" data-category="rings">Rings</button>
+                        <button class="filter-btn" data-category="bangles">Bangles</button>
+                        <button class="filter-btn" data-category="earrings">Earrings</button>
+                        <button class="filter-btn" data-category="mens">Mens</button>
+                    </div>
+                </div>
+
+                <div class="product-grid" id="productGridContainer">
+                    <!-- Products will be dynamically generated here by JavaScript -->
+                </div>
+                
+                <div class="pagination-controls" id="paginationControls">
+                    <button class="btn secondary-btn load-more-btn" id="loadMoreBtn">Load More Products</button>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features-section">
+            <div class="container">
+                <div class="glass-banner">
+                    <div class="feature-item">
+                        <h3>Free Shipping</h3>
+                        <p>On all orders over ₹5000</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>24/7 Support</h3>
+                        <p>Dedicated customer service</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Secure Payments</h3>
+                        <p>100% safe & encrypted</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+                <p class="section-subtitle">Have questions? We'd love to hear from you. Send us a message!</p>
+                
+                <div class="contact-container">
+                    <form id="contactForm" class="contact-form" action="https://formspree.io/f/xyknbdbj" method="POST">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input 
+                                type="text" 
+                                id="name" 
+                                name="name" 
+                                placeholder="Enter your full name" 
+                                required 
+                                class="form-input"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                placeholder="your@email.com" 
+                                required 
+                                class="form-input"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                name="phone" 
+                                placeholder="Your phone number" 
+                                class="form-input"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input 
+                                type="text" 
+                                id="subject" 
+                                name="subject" 
+                                placeholder="What is this about?" 
+                                required 
+                                class="form-input"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea 
+                                id="message" 
+                                name="message" 
+                                placeholder="Tell us your thoughts..." 
+                                rows="5" 
+                                required 
+                                class="form-input"
+                            ></textarea>
+                        </div>
+
+                        <button type="submit" class="btn primary-btn submit-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Wishlist Modal -->
+    <div id="wishlistModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>My Wishlist</h2>
+                <button class="close-btn" onclick="closeWishlistModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="wishlistContainer" class="wishlist-container">
+                    <!-- Wishlist items will be added here dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order/Checkout Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Complete Your Order</h2>
+                <button class="close-btn" onclick="closeOrderModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="orderForm" action="https://formspree.io/f/xyknbdbj" method="POST" class="order-form">
+                    <input type="hidden" name="_subject" value="New Product Order from Sarav's Jewelry">
+                    <input type="hidden" id="productId" name="product_id" value="">
+                    <input type="hidden" id="productName" name="product_name" value="">
+                    <input type="hidden" id="productPrice" name="product_price" value="">
+
+                    <div class="order-summary">
+                        <h3>Order Summary</h3>
+                        <div class="summary-item">
+                            <span>Product:</span>
+                            <span id="summaryProductName">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Price:</span>
+                            <span id="summaryProductPrice">-</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderName">Full Name *</label>
+                        <input 
+                            type="text" 
+                            id="orderName" 
+                            name="customer_name" 
+                            placeholder="Enter your full name" 
+                            required 
+                            class="form-input"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderEmail">Email Address *</label>
+                        <input 
+                            type="email" 
+                            id="orderEmail" 
+                            name="customer_email" 
+                            placeholder="your@email.com" 
+                            required 
+                            class="form-input"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderPhone">Phone Number *</label>
+                        <input 
+                            type="tel" 
+                            id="orderPhone" 
+                            name="customer_phone" 
+                            placeholder="Your phone number" 
+                            required 
+                            class="form-input"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderAddress">Delivery Address *</label>
+                        <textarea 
+                            id="orderAddress" 
+                            name="delivery_address" 
+                            placeholder="Enter your complete delivery address" 
+                            rows="3" 
+                            required 
+                            class="form-input"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderCity">City *</label>
+                        <input 
+                            type="text" 
+                            id="orderCity" 
+                            name="city" 
+                            placeholder="Your city" 
+                            required 
+                            class="form-input"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderZip">Postal Code *</label>
+                        <input 
+                            type="text" 
+                            id="orderZip" 
+                            name="postal_code" 
+                            placeholder="Your postal code" 
+                            required 
+                            class="form-input"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderNotes">Special Instructions (Optional)</label>
+                        <textarea 
+                            id="orderNotes" 
+                            name="special_instructions" 
+                            placeholder="Any special delivery instructions..." 
+                            rows="2" 
+                            class="form-input"
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="btn primary-btn submit-btn">Place Order</button>
+                    <p class="order-notice">You will receive an order confirmation email shortly</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <h2 class="logo">SARAV'S.</h2>
+                <p>Creating beautiful & elegant looks in the modern world.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Shop</h4>
+                <a href="#">Categories</a>
+                <a href="#">New Arrivals</a>
+                <a href="#">Discounts</a>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <a href="#">FAQ</a>
+                <a href="#">Shipping</a>
+                <a href="#">Returns</a>
+            </div>
+        </div>
+        <div class="footer-bottom">            <p>&copy; 2026 Sarav Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

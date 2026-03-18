@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | SARAV'S</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="glow-bg"></div>
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">SARAV'S.</a>
+            <nav>
+                <a href="index.html#features">Features</a>
+                <a href="index.html#products">Products</a>
+                <a href="index.html#testimonials">Reviews</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="auth-section">
+            <div class="container auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>Secure Checkout</h2>
+                        <p>Complete your purchase securely.</p>
+                    </div>
+                    
+                    <form id="checkoutForm" class="auth-form" action="https://formspree.io/f/YOUR_FORMSPREE_ID_HERE" method="POST">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="name" class="form-input" placeholder="John Doe" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="john@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Shipping Address</label>
+                            <input type="text" id="address" name="address" class="form-input" placeholder="123 Main St, Apt 4B" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" name="city" class="form-input" placeholder="New York" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="zip">Zip Code</label>
+                                <input type="text" id="zip" name="zip" class="form-input" placeholder="10001" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 1rem;">
+                            <label>Payment Method</label>
+                            <select name="payment_method" class="form-input" required>
+                                <option value="">Select a payment method...</option>
+                                <option value="card">Credit / Debit Card</option>
+                                <option value="upi">UPI / Net Banking</option>
+                                <option value="cod">Cash on Delivery</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn primary-btn submit-btn">Complete Order</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <h2 class="logo">SARAV'S.</h2>
+                <p>Creating beautiful & elegant looks in the modern world.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Aura Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

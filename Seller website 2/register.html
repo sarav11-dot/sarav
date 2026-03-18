@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Seller | Aura</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">AURA.</a>
+            <nav>
+                <a href="index.html#features">Features</a>
+                <a href="index.html#products">Products</a>
+                <a href="index.html#testimonials">Reviews</a>
+            </nav>
+            <a href="register.html" class="btn primary-btn pulse-glow">Sell with Aura</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="auth-section">
+            <div class="container auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>Join the <span class="gradient-text">Aura</span> Market</h2>
+                        <p>Create your seller account and start reaching millions of customers worldwide.</p>
+                    </div>
+                    
+                    <form id="sellerRegistrationForm" class="auth-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" class="form-input" placeholder="e.g. Jane" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" class="form-input" placeholder="e.g. Doe" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-input" placeholder="jane@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="storeName">Store/Business Name</label>
+                            <input type="text" id="storeName" class="form-input" placeholder="e.g. Minimalist Designs" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="businessType">Business Type</label>
+                            <select id="businessType" class="form-input" required>
+                                <option value="" disabled selected>Select a category</option>
+                                <option value="digital">Digital Products</option>
+                                <option value="physical">Physical Goods</option>
+                                <option value="services">Services</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" class="form-input" placeholder="••••••••" required minlength="8">
+                        </div>
+
+                        <div class="form-group terms-group">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">I agree to the <a href="#" class="inline-link">Terms of Service</a> & <a href="#" class="inline-link">Seller Agreement</a>.</label>
+                        </div>
+
+                        <button type="submit" class="btn primary-btn submit-btn pulse-glow">Create Seller Account</button>
+                        
+                        <div class="auth-footer">
+                            <p>Already have an account? <a href="#" class="inline-link">Log in</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <h2 class="logo">AURA.</h2>
+                <p>Creating beautiful digital and physical experiences for the modern world.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Shop</h4>
+                <a href="#">Categories</a>
+                <a href="#">New Arrivals</a>
+                <a href="#">Discounts</a>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <a href="#">FAQ</a>
+                <a href="#">Shipping</a>
+                <a href="#">Returns</a>
+            </div>
+            <div class="footer-links">
+                <h4>Partners</h4>
+                <a href="register.html">Become a Seller</a>
+                <a href="#">Affiliates</a>
+                <a href="#">API Documentation</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Aura Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
